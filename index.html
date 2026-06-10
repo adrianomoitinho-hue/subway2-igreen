@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iGreen Energia — Desconto na conta de luz da sua Subway</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ig-dark': '#0d2416',
+            'ig-green': '#16a34a',
+            'ig-green-vivid': '#22c55e',
+            'ig-green-light': '#dcfce7',
+            'ig-gray': '#f5f7f5',
+          },
+          fontFamily: {
+            'sora': ['Sora', 'sans-serif'],
+            'inter': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Sora', sans-serif; }
+
+    .hero-bg {
+      background-color: #0d2416;
+      background-image:
+        radial-gradient(ellipse at 70% 50%, rgba(34,197,94,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(22,163,74,0.08) 0%, transparent 50%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    }
+    .badge-pulse { animation: pulse-green 2.5s infinite; }
+
+    .btn-wpp {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      transition: all 0.25s ease;
+    }
+    .btn-wpp:hover {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22,163,74,0.35);
+    }
+    .btn-wpp:active { transform: translateY(0); }
+
+    .profile-card { transition: all 0.25s ease; }
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+
+    .faq-item { border-bottom: 1px solid #e5e7eb; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question { cursor: pointer; user-select: none; }
+    .faq-answer { display: none; }
+    .faq-answer.open { display: block; }
+    .faq-icon { transition: transform 0.2s ease; }
+    .faq-icon.open { transform: rotate(45deg); }
+
+    .float-wpp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.5);
+      transition: all 0.25s ease;
+    }
+    .float-wpp:hover {
+      background: #16a34a;
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(34,197,94,0.6);
+    }
+    .float-wpp-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.4);
+      animation: ripple 2s ease-out infinite;
+    }
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- ============================================================
+       SEÇÃO 1 — HERO
+  ============================================================ -->
+  <section class="hero-bg min-h-screen flex items-center py-16 md:py-24">
+    <div class="relative z-10 max-w-4xl mx-auto px-5 text-center">
+
+      <div class="inline-flex items-center gap-2 bg-ig-green/20 border border-ig-green/40 text-ig-green-vivid text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-7 badge-pulse font-sora">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        IGREEN ENERGIA · EXCLUSIVO SUBWAY
+      </div>
+
+      <h1 class="text-white text-3xl md:text-5xl font-extrabold leading-tight mb-6 font-sora">
+        Sua Subway pode pagar<br class="hidden md:block" />
+        <span class="text-ig-green-vivid">até 15% menos na conta de luz</span><br class="hidden md:block" />
+        a partir do próximo boleto.
+      </h1>
+
+      <p class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
+        Sem obras. Sem investimento. Sem trocar de concessionária.<br />
+        A energia limpa é injetada na rede — o desconto vem direto no boleto.
+      </p>
+      <p class="text-ig-green-vivid text-sm md:text-base font-semibold mb-10">
+        Funciona para CNPJ da loja e para a conta residencial do franqueado.
+      </p>
+
+      <a href="https://wa.me/5571999189327" target="_blank" rel="noopener"
+         class="btn-wpp inline-flex items-center gap-3 text-white font-semibold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg font-sora">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Simular meu desconto agora
+      </a>
+
+      <div class="mt-12 flex flex-wrap justify-center gap-6 text-gray-400 text-sm">
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Simulação gratuita
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Sem fidelidade ou multa
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          100% online e sem burocracia
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO 2 — FRANQUEADO FALA COM FRANQUEADO
+  ============================================================ -->
+  <section class="bg-white py-20 px-5">
+    <div class="max-w-3xl mx-auto fade-in">
+
+      <div class="flex justify-center mb-5">
+        <span class="bg-ig-green-light text-ig-green text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full font-sora">
+          QUEM TE ATENDE
+        </span>
+      </div>
+
+      <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-8 font-sora leading-snug text-gray-900">
+        Franqueado fala<br /><span class="text-ig-green">com franqueado</span>
+      </h2>
+
+      <div class="bg-ig-gray rounded-3xl p-8 md:p-10 mb-8">
+        <p class="text-gray-700 text-base md:text-lg leading-relaxed mb-5">
+          Sou Adriano, franqueado da unidade Subway 51371. Quando descobri que podia reduzir
+          a conta de luz da minha loja sem instalar nada e sem pagar nada adiantado, testei primeiro
+          na minha própria operação.
+        </p>
+        <p class="text-gray-700 text-base md:text-lg leading-relaxed mb-5">
+          Funcionou. Aí comecei a oferecer para outros franqueados da rede — porque eu sei
+          exatamente o que pesa no custo fixo de uma Subway: equipamentos de refrigeração ligados
+          o dia todo, forno, iluminação, ar-condicionado. A conta de luz é uma das maiores despesas
+          que poucos conseguem mexer.
+        </p>
+        <p class="text-ig-green font-semibold text-base md:text-lg flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Você não está falando com um vendedor. Está falando com alguém que usa o mesmo produto na própria loja.
+        </p>
+      </div>
+
+      <div class="flex justify-center">
+        <a href="https://wa.me/5571999189327" target="_blank" rel="noopener"
+           class="btn-wpp inline-flex items-center gap-3 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg font-sora">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar com o Adriano no WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO 3 — COMO FUNCIONA
+  ============================================================ -->
+  <section class="bg-ig-gray py-20 px-5">
+    <div class="max-w-4xl mx-auto fade-in">
+
+      <div class="flex justify-center mb-5">
+        <span class="bg-white border border-ig-green/30 text-ig-green text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full font-sora shadow-sm">
+          COMO FUNCIONA
+        </span>
+      </div>
+
+      <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-4 font-sora leading-snug text-gray-900">
+        Três passos.<br /><span class="text-ig-green">Desconto no boleto.</span>
+      </h2>
+      <p class="text-center text-gray-500 text-base mb-12 max-w-xl mx-auto">
+        Você não instala nada. A energia limpa é gerada em fazendas solares e eólicas
+        e injetada na rede da sua concessionária. Ela entrega normalmente — com desconto.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+        <div class="bg-white rounded-3xl p-7 shadow-sm text-center">
+          <div class="w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="text-ig-green text-xs font-bold uppercase tracking-wider mb-2 font-sora">Passo 1</div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2 font-sora">Manda a conta de luz</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Foto ou PDF pelo WhatsApp. Loja, residência ou os dois — você decide.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 shadow-sm text-center">
+          <div class="w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="text-ig-green text-xs font-bold uppercase tracking-wider mb-2 font-sora">Passo 2</div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2 font-sora">Recebe a simulação</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">O Adriano calcula o desconto exato para o seu consumo e te manda em poucos dias.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 shadow-sm text-center">
+          <div class="w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="text-ig-green text-xs font-bold uppercase tracking-wider mb-2 font-sora">Passo 3</div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2 font-sora">Assina online e pronto</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Tudo digital. Sem visita técnica, sem obra, sem custo de adesão.</p>
+        </div>
+
+      </div>
+
+      <div class="bg-ig-dark border-l-4 border-ig-green-vivid rounded-2xl p-6 md:p-8 mb-10 flex gap-4 items-start">
+        <div class="flex-shrink-0 mt-1">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+          O desconto depende do seu consumo e da faixa de contratação.
+          Na maioria dos casos fica entre <span class="text-ig-green-vivid font-bold">8% e 15%</span> — com prazo de
+          90 a 120 dias para aparecer no boleto após a adesão.
+          Você só contrata se o número fizer sentido para você.
+        </p>
+      </div>
+
+      <div class="flex justify-center">
+        <a href="https://wa.me/5571999189327" target="_blank" rel="noopener"
+           class="btn-wpp inline-flex items-center gap-3 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg font-sora">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Simular meu desconto agora
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO 4 — PARA QUEM É
+  ============================================================ -->
+  <section class="bg-white py-20 px-5">
+    <div class="max-w-4xl mx-auto fade-in">
+
+      <div class="flex justify-center mb-5">
+        <span class="bg-ig-green-light text-ig-green text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full font-sora">
+          PARA QUEM É
+        </span>
+      </div>
+
+      <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-4 font-sora leading-snug text-gray-900">
+        Para quem faz sentido
+      </h2>
+      <p class="text-center text-gray-500 text-base mb-10 max-w-xl mx-auto">
+        Conta de luz acima de <strong>R$ 200/mês</strong> no CNPJ ou CPF — já é suficiente para simular.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+
+        <div class="profile-card bg-ig-gray rounded-3xl p-7 flex gap-5 items-start cursor-default">
+          <div class="flex-shrink-0 w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center shadow-md">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l1-4h16l1 4"/>
+              <path d="M21 9v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9"/>
+              <path d="M9 9v11"/><path d="M15 9v11"/>
+              <rect x="9" y="14" width="6" height="6" rx="1"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-gray-900 mb-1 font-sora">Franqueado Subway</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Conta da loja no CNPJ e conta residencial no CPF — os dois podem ter desconto ao mesmo tempo.</p>
+          </div>
+        </div>
+
+        <div class="profile-card bg-ig-gray rounded-3xl p-7 flex gap-5 items-start cursor-default">
+          <div class="flex-shrink-0 w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center shadow-md">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-gray-900 mb-1 font-sora">Ex-franqueado</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Saiu da rede mas ainda tem empresa ativa ou conta residencial? O desconto funciona para CNPJ e CPF.</p>
+          </div>
+        </div>
+
+        <div class="profile-card bg-ig-gray rounded-3xl p-7 flex gap-5 items-start cursor-default">
+          <div class="flex-shrink-0 w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center shadow-md">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-gray-900 mb-1 font-sora">Outros comércios e empresas</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Restaurantes, mercados, escritórios, farmácias — qualquer CNPJ com consumo relevante.</p>
+          </div>
+        </div>
+
+        <div class="profile-card bg-ig-gray rounded-3xl p-7 flex gap-5 items-start cursor-default">
+          <div class="flex-shrink-0 w-14 h-14 bg-ig-green rounded-2xl flex items-center justify-center shadow-md">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-gray-900 mb-1 font-sora">Residências</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Conta acima de R$ 200/mês no CPF já permite simular. Sem instalar placa, sem obra.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center">
+        <a href="https://wa.me/5571999189327" target="_blank" rel="noopener"
+           class="btn-wpp inline-flex items-center gap-3 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg font-sora">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Ver se minha conta se encaixa
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO 5 — FAQ (NOVA)
+  ============================================================ -->
+  <section class="bg-ig-gray py-20 px-5">
+    <div class="max-w-3xl mx-auto fade-in">
+
+      <div class="flex justify-center mb-5">
+        <span class="bg-white border border-ig-green/30 text-ig-green text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full font-sora shadow-sm">
+          DÚVIDAS FREQUENTES
+        </span>
+      </div>
+
+      <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-10 font-sora leading-snug text-gray-900">
+        Perguntas que todo<br /><span class="text-ig-green">franqueado faz</span>
+      </h2>
+
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm">
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Preciso trocar de concessionária?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Não. Sua concessionária continua sendo a mesma. Ela é quem entrega a energia na sua loja — a iGreen apenas injeta energia limpa na rede, e o desconto aparece no boleto que você já recebe.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Tem algum custo de adesão ou instalação?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Zero. Sem custo de entrada, sem obra, sem equipamento. Você só passa a pagar menos na conta que já tem.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Tenho contrato de fidelidade ou multa se cancelar?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Não há fidelidade nem multa. Você pode cancelar quando quiser.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Vou receber dois boletos?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Sim — um da concessionária e um da iGreen. Mas o total dos dois sai menor do que o que você paga hoje. O desconto fica com você.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Quando o desconto começa a aparecer?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Entre 90 e 120 dias após a adesão. É o prazo para a concessionária processar a migração de fonte.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">E se cair a energia na minha loja?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            A distribuidora local continua sendo responsável pela rede e pelo fornecimento. Nada muda nesse aspecto.
+          </div>
+        </div>
+
+        <div class="faq-item py-5">
+          <div class="faq-question flex justify-between items-center gap-4" onclick="toggleFaq(this)">
+            <span class="font-semibold text-gray-900 text-base font-sora">Meu CNPJ está negativado. Posso aderir?</span>
+            <span class="faq-icon text-ig-green text-2xl font-light flex-shrink-0">+</span>
+          </div>
+          <div class="faq-answer mt-3 text-gray-500 text-sm leading-relaxed">
+            Negativação no Serasa não bloqueia imediatamente. O requisito principal é não ter débitos com a própria distribuidora de energia.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEÇÃO 6 — CTA FINAL
+  ============================================================ -->
+  <section class="hero-bg py-20 px-5">
+    <div class="relative z-10 max-w-3xl mx-auto text-center fade-in">
+
+      <div class="flex justify-center mb-5">
+        <span class="bg-ig-green/20 border border-ig-green/40 text-ig-green-vivid text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full font-sora">
+          SEM RISCO
+        </span>
+      </div>
+
+      <h2 class="text-white text-2xl md:text-4xl font-extrabold mb-6 font-sora leading-snug">
+        Manda a conta. Se não fizer sentido,<br />
+        <span class="text-ig-green-vivid">não tem nenhum compromisso.</span>
+      </h2>
+
+      <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+        A simulação é gratuita e o Adriano mostra o número exato do desconto para o seu consumo.
+        Você decide se vale a pena — sem pressão, sem vendedor insistente.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://wa.me/5571999189327" target="_blank" rel="noopener"
+           class="btn-wpp inline-flex items-center justify-center gap-3 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg font-sora">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Simular meu desconto agora
+        </a>
+
+        <a href="https://www.instagram.com/amologica/" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base px-7 py-4 rounded-2xl transition-all duration-200 font-sora">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram @amologica
+        </a>
+      </div>
+
+      <p class="text-gray-600 text-xs mt-12">© 2025 iGreen Energia · Desenvolvido pela Amológica · Todos os direitos reservados</p>
+
+    </div>
+  </section>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <a href="https://wa.me/5571999189327" target="_blank" rel="noopener" class="float-wpp" aria-label="Falar no WhatsApp">
+    <span class="float-wpp-pulse"></span>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const icon = el.querySelector('.faq-icon');
+      answer.classList.toggle('open');
+      icon.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
